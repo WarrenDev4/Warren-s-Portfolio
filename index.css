@@ -41,15 +41,19 @@
    Only the variables change; every rule below reads them, so the light
    theme is untouched. The background itself is handled by body::after. */
 [data-theme="dark"] {
-  --card-grad-1: #1e2f6e;
-  --card-grad-2: #2b3d85;
+  /* Dark background: solid #4c45de (top and bottom match, so no visible gradient) */
+  --bg-dark-top: #4c45de;
+  --bg-dark-bottom: #4c45de;
 
-  --accent: #3b6fd4;
-  --accent-light: #5b8ae8;
+  --card-grad-1: #342ea8;
+  --card-grad-2: #3f38be;
+
+  --accent: #2a2490;
+  --accent-light: #7a74f0;
   --accent-bright: #57dcf1;
 
   --text-light: #ffffff;
-  --text-muted: #9aa8d4;
+  --text-muted: #c4c1f5;
 
   --shadow-sm: 0 4px 14px rgba(0, 0, 0, 0.35);
   --shadow-md: 0 12px 32px rgba(0, 0, 0, 0.45);
@@ -909,7 +913,7 @@ main > section:not(.hero):first-child {
 .education-item { margin-bottom: 0; }
 
 .acheivement-item {
-  background: #5971bb;;
+  background: #5971bb;
   margin-bottom: var(--space-md);
 }
 
@@ -927,7 +931,7 @@ main > section:not(.hero):first-child {
   gap: 28px;
   margin-bottom: var(--space-md);
   padding: 32px;
-  background: #5971bb;;
+  background: #5971bb;
   color: #fff;
   border-radius: var(--radius-md);
   box-shadow: var(--shadow-sm), inset 0 1px 1px rgba(255, 255, 255, 0.4);
@@ -940,6 +944,15 @@ main > section:not(.hero):first-child {
   transform: translateY(-5px);
   box-shadow: var(--shadow-md), inset 0 1px 1px rgba(255, 255, 255, 0.6), 0 0 0 2px rgba(87, 220, 241, 0.4);
   border-color: rgba(255, 255, 255, 0.5);
+}
+
+/* Dark mode: these cards hardcode #5971bb above, so the theme variables
+   don't reach them. This matches them to the #4c45de background. */
+[data-theme="dark"] .experience-item,
+[data-theme="dark"] .education-item,
+[data-theme="dark"] .acheivement-item,
+[data-theme="dark"] .project-container {
+  background: #3a33b0;
 }
 
 .project-logo {
