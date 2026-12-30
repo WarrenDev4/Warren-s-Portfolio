@@ -1,12 +1,6 @@
-/* Fonts are loaded via <link> in each page's <head> — an @import here
-   would delay first paint and cause a flash on navigation. */
-
-/* ==========================================================================
-   TOKENS
-   ========================================================================== */
 :root {
-  --bg-top: #8596cb;
-  --bg-bottom: #eaeefb;
+  --bg-top: #7e9eee;
+  --bg-bottom: #a1b3ea;
   --accent: #233b83;
   --accent-light: #0b59d7;
   --accent-bright: #57dcf1;
@@ -29,7 +23,7 @@
   --space-lg: 40px;
   --space-xl: 64px;
 
-  /* Polished Shadows */
+  
   --shadow-sm: 0 4px 12px rgba(10, 20, 60, 0.08);
   --shadow-md: 0 12px 32px rgba(10, 20, 60, 0.12);
   --shadow-lg: 0 24px 48px rgba(10, 20, 60, 0.18);
@@ -37,11 +31,8 @@
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-/* ===== Dark theme palette =====
-   Only the variables change; every rule below reads them, so the light
-   theme is untouched. The background itself is handled by body::after. */
 [data-theme="dark"] {
-  /* Dark background: solid #4c45de (top and bottom match, so no visible gradient) */
+  
   --bg-dark-top: #4c45de;
   --bg-dark-bottom: #4c45de;
 
@@ -60,9 +51,7 @@
   --shadow-lg: 0 24px 52px rgba(0, 0, 0, 0.55);
 }
 
-/* ==========================================================================
-   BASE
-   ========================================================================== */
+
 * {
   margin: 0;
   padding: 0;
@@ -78,7 +67,7 @@ html {
      so the natural bounce can stay enabled */
   background-color: var(--bg-bottom);
 
-  /* Tells the browser what to paint during navigation — kills the white flash */
+  
   color-scheme: light;
 }
 
@@ -95,6 +84,19 @@ html::before {
   background: linear-gradient(180deg in oklab, var(--bg-top) 8%, var(--bg-bottom) 100%);
 }
 
+main > section[id] {
+  scroll-margin-top: 16px;
+}
+
+@media (max-width: 768px) {
+  /* Fixed hamburger (16–60px) + theme button sit over the top of the
+     viewport on mobile — push the target down so section headings aren't
+     hidden behind them. */
+  main > section[id] {
+    scroll-margin-top: 80px;
+  }
+}
+
 html[data-theme="dark"] {
   background-color: var(--bg-dark-bottom);
   color-scheme: dark;
@@ -104,7 +106,7 @@ body {
   min-height: 100vh;
   min-height: 100dvh;
   overflow-x: clip;
-  /* Transparent: html::before carries the gradient, body::after the dark overlay */
+  
   background: none;
   font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
   color: var(--text-light);
@@ -112,7 +114,7 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-/* Noise layer — dithers away gradient banding */
+
 body::before {
   content: '';
   position: fixed;
@@ -141,6 +143,11 @@ body::after {
   opacity: 1;
 }
 
+/* Sticky header is ~95–97px tall — leave a bit of breathing room below it */
+main > section[id] {
+  scroll-margin-top: 120px;
+}
+
 a {
   color: inherit;
 }
@@ -164,7 +171,7 @@ textarea:focus-visible {
   border-radius: 4px;
 }
 
-/* Scrollbar left as the browser default — neutral grey in both themes */
+
 
 /* ==========================================================================
    HEADER / NAV
@@ -174,9 +181,21 @@ textarea:focus-visible {
   display: flex;
   justify-content: flex-end;
   padding: var(--space-sm) var(--space-md);
-  position: relative;
+  position: sticky;
   top: 0;
   z-index: 500;
+
+  /* Header sits over the page gradient + scrolling content — give it a
+     translucent tint matching the top colour of each theme, plus a blur
+     (same treatment as the hamburger / theme button). */
+  background: rgba(126, 158, 238, 0.9);        /* light: #7e9eee */
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  transition: background-color 0.55s var(--ease);
+}
+
+[data-theme="dark"] .header {
+  background: rgba(76, 69, 222, 0.9);          /* dark:  #4c45de */
 }
 
 .header::after {
@@ -205,14 +224,17 @@ textarea:focus-visible {
   position: relative;
 }
 
+
 .nav_links {
   list-style: none;
   display: flex;
   gap: var(--space-md);
-  position: absolute;
-  left: 50%;
-  transform: translateX(-50%);
+  margin-left: auto;
 }
+
+
+body::before { display: none; }
+
 
 .nav_link a {
   text-decoration: none;
@@ -237,7 +259,7 @@ textarea:focus-visible {
   display: flex;
   align-items: center;
   gap: 8px;
-  font-family: "Inter", sans-serif;
+  font-family: 'Satoshi', 'DM Sans', system-ui, sans-serif;
   font-size: 1.75rem;
   font-weight: 600;
   letter-spacing: -0.03em;
@@ -254,6 +276,17 @@ textarea:focus-visible {
   user-select: none;
 }
 
+.name a {
+  text-decoration: none;
+  color: var(--text-light);
+  font-size: 17px;
+  padding: 6px 2px;
+  transition: color 0.3s ease;
+}
+
+.name a:hover {
+  color: #0f4b87;
+}
 .name:active,
 .name:focus {
   outline-offset: 4px;
@@ -261,7 +294,7 @@ textarea:focus-visible {
 
 .name span {
   line-height: 1;
-  transform: translateZ(0); /* keeps the glyphs on their own layer, no reflow jitter */
+  transform: translateZ(0); 
 }
 
 /* ==========================================================================
@@ -304,71 +337,78 @@ textarea:focus-visible {
 .hamburger.open span:nth-child(2) { opacity: 0; transform: scaleX(0); }
 .hamburger.open span:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
 
+/* IN index.css: replace everything from ".mobile-menu {" down to just above
+   the "THEME TOGGLE" comment with the code below. */
+
 .mobile-menu {
   position: fixed;
-  top: 0;
+  top: 87px; 
+  left: 0;
   right: 0;
-  width: 260px;
-  height: 100dvh;
-  min-height: 100vh;
-  font-family: "Inter", sans-serif;
-  background: linear-gradient(180deg, #04090f4b, #0d151e71);
+  width: 100%; 
+  max-height: calc(100dvh - 100px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
   z-index: 1000;
   display: flex;
   flex-direction: column;
-  padding: 90px 30px max(30px, env(safe-area-inset-bottom));
-  gap: 6px;
-  overflow-y: auto;
-  overscroll-behavior: contain; /* scrolling the drawer won't scroll the page */
-  /* transform is composited; animating `right` relayouts every frame */
-  transform: translateX(105%);
-  transition: transform 0.45s var(--ease);
-  box-shadow: -8px 0 30px rgba(0, 0, 0, 0.3);
+  padding: 4px 20px 16px; 
+  font-family: "Inter", sans-serif;
+  background: #a1b3ea; 
+
+  
+  visibility: hidden;
+  opacity: 0;
+  clip-path: inset(0 0 100% 0);
+  transition: clip-path 0.35s var(--ease), opacity 0.25s ease, visibility 0s 0.35s;
 }
 
-.mobile-menu.open { transform: translateX(0); }
+.mobile-menu.open {
+  visibility: visible;
+  opacity: 1;
+  clip-path: inset(0);
+  transition: clip-path 0.35s var(--ease), opacity 0.25s ease, visibility 0s;
+}
+
+[data-theme="dark"] .mobile-menu { background: #3a33b0; }
 
 .mobile-menu a {
   color: #fff;
   text-decoration: none;
-  font-size: 1.15rem;
+  font-size: 1rem;
   font-weight: 500;
-  padding: 14px 4px;
+  padding: 12px 4px;
+  text-align: left;
   border-bottom: 1px solid rgba(255, 255, 255, 0.15);
-  transition: color 0.25s ease, padding-left 0.25s ease;
+  transition: color 0.25s ease;
 }
 
 .mobile-menu a:hover {
   color: var(--accent-bright);
-  padding-left: 8px;
 }
 
-/* Let's Talk sits at the bottom of the drawer as a button, not a list item */
 .mobile-menu .talk-link-mobile {
-  margin-top: auto;
-  padding: 15px 18px;
+  align-self: center;
+  width: 220px; 
+  margin-top: 20px;
+  padding: 10px 18px;
   border: 1px solid rgba(255, 255, 255, 0.25);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.25);
   border-radius: 999px;
   background: var(--accent);
-  color: #fff;
   font-weight: 600;
-  text-align: center;
-  box-shadow: var(--shadow-sm);
 }
 
 .mobile-menu .talk-link-mobile:hover,
 .mobile-menu .talk-link-mobile:active {
-  background: #ffffff;
+  background: #fff;
   color: #111;
-  padding-left: 18px;
 }
 
 .menu-overlay {
   display: none;
   position: fixed;
   inset: 0;
-  background: rgba(0, 0, 0, 0.5);
+  background: transparent; 
   z-index: 999;
   opacity: 0;
   pointer-events: none;
@@ -380,6 +420,23 @@ textarea:focus-visible {
   pointer-events: all;
 }
 
+
+#mobileMenu {
+  left: 0 !important;
+  right: 0 !important;
+  width: 100% !important;
+  border-radius: 0 !important;
+}
+/* ALSO: in the "SMALL PHONES" section near the bottom, delete this line:
+     .mobile-menu { width: 82vw; }
+*/
+
+/* ALSO: in the "SMALL PHONES" section near the bottom, delete this line:
+     .mobile-menu { width: 82vw; }
+*/
+/* ALSO: in the "SMALL PHONES" section near the bottom, delete this line:
+     .mobile-menu { width: 82vw; }
+*/
 /* ==========================================================================
    THEME TOGGLE
    ========================================================================== */
@@ -417,7 +474,7 @@ textarea:focus-visible {
   will-change: transform, opacity;
 }
 
-/* The icon still spins on the actual theme change — just not on hover */
+
 @keyframes iconSwap {
   0%   { transform: rotate(-120deg) scale(0.3); opacity: 0; }
   100% { transform: rotate(0deg) scale(1); opacity: 1; }
@@ -454,7 +511,7 @@ textarea:focus-visible {
 .modal-overlay {
   position: fixed;
   inset: 0;
-  z-index: 100000; /* above the hamburger (9999) */
+  z-index: 100000; 
   display: flex;
   align-items: center;
   justify-content: center;
@@ -597,7 +654,7 @@ textarea:focus-visible {
 .form-status.error   { color: #ffe0e0; }
 .form-status a       { color: #fff; text-decoration: underline; }
 
-/* Honeypot: hidden from people, visible to bots */
+
 .hp-field {
   position: absolute;
   left: -9999px;
@@ -1338,17 +1395,17 @@ main > section:not(.hero):first-child {
   .menu-overlay { display: block; }
   .hamburger { display: flex; }
 
-  /* Long tool lists and URLs shouldn't push the layout sideways */
+  
   p, li, h1, h2, h3 { overflow-wrap: break-word; }
 
-  /* Let's Talk moves into the slide-out menu on mobile */
+  
   .talk-btn { display: none; }
 
-  /* Theme toggle docks beside the hamburger and matches its shape */
+  
   .theme-btn {
     position: fixed;
     top: 16px;
-    right: 74px; /* hamburger occupies 20px–64px from the right edge */
+    right: 74px; 
     width: 44px;
     height: 44px;
     font-size: 1rem;
@@ -1356,7 +1413,7 @@ main > section:not(.hero):first-child {
     z-index: 9999;
   }
 
-  /* No hover state on touch — it sticks after a tap */
+  
   .theme-btn:hover {
     transform: none;
     background: rgba(255, 255, 255, 0.12);
@@ -1368,7 +1425,7 @@ main > section:not(.hero):first-child {
 
   .modal { padding: var(--space-sm); max-height: 85dvh; }
   .modal h2 { font-size: 1.35rem; }
-  /* 16px prevents iOS Safari zooming on focus */
+  
   .modal-form input,
   .modal-form textarea { font-size: 16px; }
 
@@ -1403,7 +1460,7 @@ main > section:not(.hero):first-child {
     padding-top: 0 !important;
   }
 
-  /* Must come after the rule above — both use !important, so source order wins */
+  
   main > section:not(.hero):first-child {
     margin-top: 32px !important;
   }
@@ -1542,7 +1599,7 @@ main > section:not(.hero):first-child {
     animation: none;
   }
 
-  /* Promote the fixed layers so they aren't re-rasterised during scroll */
+  
   html::before,
   body::before,
   body::after {
@@ -1577,7 +1634,7 @@ html.js-reveal main > :first-child :is(.project-container, .experience-item, .ed
   opacity: 0;
   translate: 0 28px;
   transition: opacity 0.7s var(--ease), translate 0.7s var(--ease);
-  animation: none; /* cancels the on-load `rise`, which would fire off-screen */
+  animation: none; 
 }
 
 html.js-reveal main > :not(:first-child).is-visible,
@@ -1598,5 +1655,156 @@ html.js-reveal main > :not(:first-child) :is(.content-section, .contact-containe
   html.js-reveal main > :first-child :is(.project-container, .experience-item, .education-item, .acheivement-item) {
     opacity: 1;
     translate: none;
+  }
+}
+
+
+main { zoom: 1.02; }
+
+@media (min-width: 1000px) {
+  main { zoom: 1.04; }
+  .hero { min-height: 85vh; }
+}
+
+/* ==========================================================================
+   CONTACT SECTION — dark navy band
+   Scoped to .contact-section so it doesn't collide with the existing
+   .contact-container / .contact-info / .contact-form styles used elsewhere.
+   ========================================================================== */
+.contact-section {
+  background: linear-gradient(180deg, #0a1630 0%, #0d1b3d 45%, #10214a 100%);
+  padding: var(--space-xl) var(--space-md);
+  color: #fff;
+}
+
+.contact-section .contact-container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: stretch;
+  gap: var(--space-lg);
+}
+
+.contact-section .contact-info,
+.contact-section .contact-form {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: var(--radius-md);
+  padding: var(--space-md);
+  box-shadow: var(--shadow-sm);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.contact-section .contact-info { width: 38%; }
+.contact-section .contact-form { width: 58%; }
+
+.contact-section .contact-info h2,
+.contact-section .contact-form h2 {
+  color: #fff;
+  margin-bottom: 14px;
+}
+
+.contact-section .contact-lead {
+  color: rgba(255, 255, 255, 0.82);
+  font-size: 1rem;
+  line-height: 1.6;
+  margin-bottom: 8px;
+}
+
+
+.contact-section .contact-details {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-top: var(--space-md);
+}
+
+.contact-section .contact-detail {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  color: #fff;
+  font-weight: 500;
+  font-size: 0.98rem;
+  padding: 12px 14px;
+  border-radius: var(--radius-sm);
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  overflow-wrap: anywhere;
+  transition: background 0.25s ease, border-color 0.25s ease,
+              color 0.25s ease, transform 0.25s var(--ease);
+}
+
+.contact-section .contact-detail:hover {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: var(--accent-bright);
+  color: var(--accent-bright);
+  transform: translateX(4px);
+}
+
+.contact-section .contact-detail i {
+  font-size: 1.1rem;
+  color: var(--accent-bright);
+  width: 20px;
+  text-align: center;
+  flex-shrink: 0;
+}
+
+
+.contact-section .form-row {
+  display: flex;
+  gap: 14px;
+}
+
+.contact-section .form-row .form-field {
+  flex: 1;
+  min-width: 0;
+}
+
+.contact-section .form-field {
+  margin-bottom: 4px;
+}
+
+
+@media (max-width: 768px) {
+  .contact-section {
+    padding: 56px 16px;
+  }
+
+  .contact-section .contact-container {
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .contact-section .contact-info,
+  .contact-section .contact-form {
+    width: 100%;
+    padding: 20px;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+}
+
+/* Contact heading — matches the centered treatment used by the
+   achievements / education sections (accent bar above, underline below) */
+.contact-section > h1 {
+  display: block;
+  text-align: center;
+  margin: 0 auto var(--space-lg);
+}
+
+.contact-section > h1::before {
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+@media (max-width: 520px) {
+  .contact-section .form-row {
+    flex-direction: column;
+    gap: 0;
   }
 }

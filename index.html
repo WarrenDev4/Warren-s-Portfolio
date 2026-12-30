@@ -7,94 +7,299 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap">
-    <meta name="theme-color" content="#8596cb" media="(prefers-color-scheme: light)">
-    <meta name="theme-color" content="#040a20" media="(prefers-color-scheme: dark)">
+    <meta name="theme-color" content="#a1b3ea">
     <link rel="stylesheet" href="index.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
     <link rel="icon" href="images/favicon.ico">
-
     <script>
-      (function () {
-        try {
-          var saved = localStorage.getItem('theme');
-          var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-          if (saved === 'dark' || (!saved && prefersDark)) {
-            document.documentElement.setAttribute('data-theme', 'dark');
-          }
-        } catch (e) {}
-      })();
+      if (window.IntersectionObserver && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        document.documentElement.classList.add('js-reveal');
+      }
     </script>
 </head>
 <body>
-    <header class="header" id="top">
-        <div class="row">
-            <nav class="nav" aria-label="Main">
-                <a href="index.html" class="name">
-                    <img src="images/Warren Spencer Rocket Logo.png" alt="W Logo" class="logo">
-                    <span>Warren</span>
-                </a>
-                <ul class="nav_links">
-                    <li class="nav_link"><a href="index.html">Home</a></li>
-                    <li class="nav_link"><a href="about.html">About</a></li>
-                    <li class="nav_link"><a href="experience.html">Experience</a></li>
-                    <li class="nav_link"><a href="projects.html">Projects</a></li>
-                </ul>
+<div id="home"></div>
+<header class="header">
+  <div class="row">
+    <nav class="nav" aria-label="Main">
+      <a href="#home" class="name"><img src="images/Warren Spencer Rocket Logo.png" alt="W Logo" class="logo"><span>Warren</span></a>
+      <ul class="nav_links">
+        <li class="nav_link"><a href="#home">Home</a></li>
+        <li class="nav_link"><a href="#about">About</a></li>
+        <li class="nav_link"><a href="#experience">Experience</a></li>
+        <li class="nav_link"><a href="#projects">Projects</a></li>
+        <li class="nav_link"><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
 
-                <button class="theme-btn" id="themeBtn" type="button" aria-label="Switch to dark theme" aria-pressed="false">
-                    <i class="fas fa-moon" id="themeIcon"></i>
-                </button>
-                <button class="talk-btn" id="talkBtn" type="button">Let's Talk</button>
-            </nav>
+<button class="hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+<div class="menu-overlay" id="menuOverlay"></div>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#home">Home</a>
+  <a href="#about">About</a>
+  <a href="#experience">Experience</a>
+  <a href="#projects">Projects</a>
+  <a href="#contact">Contact</a>
+</div>
+
+<main>
+<!-- HOME -->
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-text">
+      <h1>Warren Spencer</h1>
+      <p>Software Engineer</p>
+      <p class="new">Software development and AI are my passion!</p>
+      <div class="contact-social">
+        <a href="assets/Resume_Warren_Spencer_.pdf" class="btn" target="_blank" rel="noopener"><i class="fas fa-file-alt"></i>View CV</a>
+        <div class="social-links">
+          <a href="mailto:warrenspencer41@gmail.com" aria-label="Email"><i class="fas fa-envelope"></i></a>
+          <a href="https://www.linkedin.com/in/warrendavidspencer/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+          <a href="https://github.com/WarrenDev4" target="_blank" rel="noopener" aria-label="GitHub"><i class="fab fa-github"></i></a>
         </div>
-    </header>
+      </div>
+    </div>
+    <div class="hero-image"><img src="images/Professional Photo (2).jpg" alt="Warren Spencer"></div>
+  </div>
+</section>
 
-    <button class="hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false">
-        <span></span>
-        <span></span>
-        <span></span>
-    </button>
+<!-- ABOUT -->
+<section id="about" class="content-section">
+  <div class="about-image"><img src="images/2023_11_12-Warren-UAB-Graduation-1012 (1).JPG" alt="Warren Spencer"></div>
+  <div class="about-text">
+    <h1>About Me</h1>
+    <br>
+    <p>My name is Warren Spencer and I am a Software Engineer from Birmingham, AL. All of my life I have always been fascinated by tech. I have always found computers and electronics to be amazing devices and tools. That is why I decided to study Computer Science to learn about computers and software engineering. In 2020, I graduated from Lawson State Community College with an Associates in the Applied Science degree in Computer Science. In 2023, I graduated from the University of Alabama at Birmingham with a Bachelor of Arts degree in Computer Science. Software development is my passion! I am dedicated to developing software and applications. I am dedicated to staying relevant as a developer. I am also interested in AI, particularly Generative AI. My hobbies and interests outside of software development are video games, math, drawing, and sports. If you are interested in collaborating with me feel free to reach out!</p>
+  </div>
+</section>
 
-    <div class="menu-overlay" id="menuOverlay"></div>
+<section id="skills" class="skills-section">
+  <div class="content-section">
+    <h1>Skills</h1>
+    <br>
+    <div class="skill-item">
+      <div class="skill-category">
+        <span class="category-label">Programming Languages</span>
+        <div class="skill-bubbles"><span class="bubble">Python</span><span class="bubble">Java</span><span class="bubble">C#</span><span class="bubble">JavaScript</span><span class="bubble">TypeScript</span><span class="bubble">SQL</span></div>
+      </div>
+      <div class="skill-category">
+        <span class="category-label">Frontend | Backend</span>
+        <div class="skill-bubbles"><span class="bubble">React</span><span class="bubble">Node.js</span><span class="bubble">ASP.NET Core</span><span class="bubble">Tailwind CSS</span><span class="bubble">Flask</span><span class="bubble">Spring Boot</span><span class="bubble">Next.js</span><span class="bubble">React Native</span></div>
+      </div>
+      <div class="skill-category">
+        <span class="category-label">Cloud | Databases</span>
+        <div class="skill-bubbles"><span class="bubble">AWS S3</span><span class="bubble">AWS EC2</span><span class="bubble">AWS Lambda</span><span class="bubble">AWS RDS</span><span class="bubble">DynamoDB</span><span class="bubble">Google Cloud Platform</span><span class="bubble">Microsoft Azure</span><span class="bubble">MySQL</span><span class="bubble">PostgreSQL</span><span class="bubble">MongoDB</span></div>
+      </div>
+      <div class="skill-category">
+        <span class="category-label">Tools</span>
+        <div class="skill-bubbles"><span class="bubble">Git</span><span class="bubble">GitHub</span><span class="bubble">Postman</span><span class="bubble">Swagger</span><span class="bubble">Docker</span></div>
+      </div>
+    </div>
+  </div>
+</section>
 
-    <div class="mobile-menu" id="mobileMenu">
-        <a href="index.html">Home</a>
-        <a href="about.html">About</a>
-        <a href="experience.html">Experience</a>
-        <a href="projects.html">Projects</a>
-        <a href="#" class="talk-link-mobile">Let's Talk</a>
+<section id="education" class="education-section">
+  <div class="content-section">
+    <h1>Education</h1>
+    <div class="education-item">
+      <img src="images/UAB.png" alt="UAB" class="logo-image">
+      <div class="education-text">
+        <h2>University of Alabama at Birmingham</h2>
+        <h3>Bachelor of Arts - Computer Science</h3>
+        <h4>January 2021 - December 2023</h4>
+        <h5>Relevant Courses</h5>
+        <ul><li>Software Engineering</li><li>Advanced Web Application Development</li><li>Introduction to Computer Science in Python</li><li>Object-Oriented Programming in Java</li><li>Algorithms and Data Structures</li><li>Cloud Computing</li></ul>
+      </div>
+    </div>
+    <div class="education-item">
+      <img src="images/LawsonStateCommunityCollege-BirminghamCampus.jpg" alt="Lawson" class="logo-image">
+      <div class="education-text">
+        <h2>Lawson State Community College</h2>
+        <h3>Associate in Applied Science - Computer Science</h3>
+        <h4>May 2015 - December 2020</h4>
+        <h5>Relevant Courses</h5>
+        <ul><li>Intro to Computer Science I</li><li>Intro to Web Development</li><li>Software Support</li><li>C Programming</li><li>Networking</li><li>Mobile App Development with Swift</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="achievements" class="acheivements-section">
+  <div class="content-section">
+    <h1>Achievements</h1>
+    <div class="acheivement-item">
+      <img src="images/IBM Logo 1.png" alt="IBM" class="logo-image">
+      <div class="acheivement-text">
+        <h2>IBM</h2>
+        <h3>IBM Accelerate - Software Developer</h3>
+        <h4>August 2022</h4>
+        <h6><a href="https://www.credly.com/badges/9a655268-2564-47a0-9f3c-fcdcf7a5638e/linked_in_profile" class="project" target="_blank" rel="noopener">Credly Link</a></h6>
+      </div>
+    </div>
+    <div class="acheivement-item">
+      <img src="images/Google Logo.png" alt="Google" class="logo-image">
+      <div class="acheivement-text">
+        <h2>Google</h2>
+        <h3>Introduction to Generative AI</h3>
+        <h4>October 2024</h4>
+        <h6><a href="https://www.skills.google/public_profiles/a669baae-a9bc-420b-833c-08c6ab61f16e/badges/11858346?utm_medium=social&amp;utm_source=linkedin&amp;utm_campaign=ql-social-share" class="project" target="_blank" rel="noopener">Credly Link</a></h6>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience" class="content-section">
+  <div class="content2">
+    <h1>Experience</h1>
+    <br>
+    <br>
+    <div class="experience-item">
+      <img src="images/snorkel_ai_logo.jpg" alt="Snorkel AI Logo" class="logo-image">
+      <div class="experience-text">
+        <h1>Snorkel AI</h1><h2>AI Expert Contributor</h2><h3>December 2025 - July 2026</h3>
+        <p>Working on the agentic AI project Terminal Bench to train and evaluate the agent to become more accurate, reliable, and grounded by training models by designing and evaluating multi-step coding tasks in a Dockerized environment and implementing the correct Python solutions.</p>
+      </div>
+    </div>
+    <div class="experience-item">
+      <img src="images/globallogic-squareLogo-1741596262199.webp" alt="GlobalLogic Logo" class="logo-image">
+      <div class="experience-text">
+        <h1>GlobalLogic</h1><h2>Entry Level Analyst</h2><h3>April 2025 - March 2026</h3>
+        <p>Contributed to a project for Google's generative AI tool Google Gemini by providing feedback on model outputs to enhance performance. Collaborated with the team to meet project deadlines, and ensured that the AI tool is providing proficient and accurate results and outputs. Maintained high quality (often above 98%) with solid productivity metrics to ensure that the AI tool is at its best capabilities. Provided excellent results in data annotation along with high volume and top-tier quality for Google Gemini's overall best performance.</p>
+      </div>
+    </div>
+    <div class="experience-item">
+      <img src="images/reality_ai_labs_logo.jpg" alt="Reality AI Lab Logo" class="logo-image">
+      <div class="experience-text">
+        <h1>Reality AI Lab</h1><h2>Software Developer</h2><h3>December 2024 - May 2025</h3>
+        <p>Contributed as an open-source contributor to the full-stack development for Marvel AI, an AI Teaching Assistant that assists educators with high-quality generative AI teaching tools.</p>
+      </div>
+    </div>
+    <div class="experience-item">
+      <img src="images/Outlier.jpg" alt="Outlier Logo" class="logo-image">
+      <div class="experience-text">
+        <h1>Outlier</h1><h2>AI Trainer</h2><h3>June 2024 - February 2025</h3>
+        <p>Worked on projects to help improve generative AI tools to be more proficient and accurate.</p>
+      </div>
+    </div>
+    <div class="experience-item">
+      <img src="images/Florida-Blue.png" alt="Florida Blue Logo" class="logo-image">
+      <div class="experience-text">
+        <h1>Florida Blue</h1><h2>Application Development Intern</h2><h3>May 2023 - August 2023</h3>
+        <p>Collaborated with colleagues to develop software applications on the Preferences and Consents (P360) team, enhancing team productivity and project outcomes. Successfully extended the development of the P360 Retry Mechanism project, improving system reliability and performance. Enhanced the UI/UX of the P360 Retry Mechanism application with React and Node.js, driving significant improvements in user satisfaction, engagement, and overall product performance.</p>
+      </div>
+    </div>
+    <div class="experience-item">
+      <img src="images/IBM image.png" alt="IBM Logo" class="logo-image">
+      <div class="experience-text">
+        <h1>IBM</h1><h2>IBM Accelerate Participant - Software Developer Track</h2><h3>June 2022 - August 2022</h3>
+        <p>In 2022, I was selected to participate in IBM Accelerate, a program where I participated in the Software Developer Track, where I Completed training focused on algorithms and data structures, full stack development, UI/UX design, application security, software development lifecycle (SDLC) and project management.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects" class="content-section">
+  <div class="content3">
+    <h1>Projects</h1>
+    <div class="project-container">
+      <img src="images/DimeBoard Logo (White).png" alt="DimeBoard Logo" class="project-logo">
+      <div class="project-details">
+        <h2><a href="https://github.com/WarrenDev4/DimeBoard" class="project" target="_blank" rel="noopener">DimeBoard (In Progress)</a></h2>
+        <p>DimeBoard is an AI-powered Stock, Crypto, and Blockchain analytics platform designed to transform complex financial data into actionable insights. The system aggregates real-time and historical market data, applies artificial intelligence for predictive analysis.</p>
+        <p><strong>Tools being used:</strong> ASP.NET Core, React.js, Microsoft SQL Server, Azure, HuggingFace APIs, Swagger, Entity Framework Core, Postman, Swagger.</p>
+      </div>
+    </div>
+    <div class="project-container">
+      <img src="images/RealEstate.AI Logo White.png" alt="RealEstate.AI Logo" class="project-logo">
+      <div class="project-details">
+        <h2><a href="https://github.com/WarrenDev4/RealEstate.AI" class="project" target="_blank" rel="noopener">RealEstate.AI (In Progress)</a></h2>
+        <p>RealEstate.AI an upcoming AI real estate tool designed to analyze market data that provides insights into market trends, neighborhood analysis, investment forecasting, and comparable sales data.</p>
+        <p><strong>Tools being used:</strong> Spring Boot, React.js, MySQL, Maven, Tomcat, TensorFlow.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="contact-section">
+  <h1>Contact</h1>
+
+  <div class="contact-container">
+
+    
+    <div class="contact-info">
+      <h2>Contact Me</h2>
+      <p class="contact-lead">
+        Feel free to reach out — I'm always open to discussing new projects,
+        opportunities, or collaborations.
+      </p>
+
+      <div class="contact-details">
+        <a href="mailto:your.email@example.com" class="contact-detail">
+          <i class="fas fa-envelope"></i>
+          <span>warrenspencer41@gmail.com</span>
+        </a>
+
+        <a href="https://www.linkedin.com/in/warrendavidspencer/"
+           target="_blank" rel="noopener" class="contact-detail">
+          <i class="fab fa-linkedin"></i>
+          <span>linkedin.com/in/warrendavidspencer/</span>
+        </a>
+
+        <a href="https://github.com/WarrenDev4"
+           target="_blank" rel="noopener" class="contact-detail">
+          <i class="fab fa-github"></i>
+          <span>github.com/WarrenDev4</span>
+        </a>
+      </div>
     </div>
 
-    <main>
-        <section class="hero">
-            <div class="hero-content">
-                <div class="hero-text">
-                    <h1>Warren Spencer</h1>
-                    <p>Software Engineer</p>
-                    <p class="new">Software development and AI are my passion!</p>
-                    <div class="contact-social">
-                        <a href="assets/Resume_Warren_Spencer_.pdf" class="btn" target="_blank" rel="noopener">
-                            <i class="fas fa-file-alt"></i>View CV
-                        </a>
-                        <div class="social-links">
-                            <a href="mailto:warrenspencer41@gmail.com" aria-label="Email">
-                                <i class="fas fa-envelope"></i>
-                            </a>
-                            <a href="https://www.linkedin.com/in/warrendavidspencer/" target="_blank" rel="noopener" aria-label="LinkedIn">
-                                <i class="fab fa-linkedin"></i>
-                            </a>
-                            <a href="https://github.com/WarrenDev4" target="_blank" rel="noopener" aria-label="GitHub">
-                                <i class="fab fa-github"></i>
-                            </a>
-                        </div>
-                    </div>
-                </div>
-                <div class="hero-image">
-                    <img src="images/Professional Photo (2).jpg" alt="Warren Spencer">
-                </div>
-            </div>
-        </section>
-    </main>
+    <!-- RIGHT: message form -->
+    <div class="contact-form">
+      <h2>Send a Message</h2>
+      <form id="contactForm">
+        <div class="form-row">
+          <div class="form-field">
+            <label for="firstName">First Name</label>
+            <input type="text" id="firstName" name="firstName"
+                   placeholder="Enter your first name" required>
+          </div>
+          <div class="form-field">
+            <label for="lastName">Last Name</label>
+            <input type="text" id="lastName" name="lastName"
+                   placeholder="Enter your last name" required>
+          </div>
+        </div>
 
-    <script src="main.js"></script>
+        <div class="form-field">
+          <label for="email">Email Address</label>
+          <input type="email" id="email" name="email"
+                 placeholder="Enter your email address" required>
+        </div>
+
+        <div class="form-field">
+          <label for="subject">Subject</label>
+          <input type="text" id="subject" name="subject"
+                 placeholder="Enter a subject" required>
+        </div>
+
+        <div class="form-field">
+          <label for="message">Message</label>
+          <textarea id="message" name="message" rows="5"
+                    placeholder="Enter your message" required></textarea>
+        </div>
+
+        <button type="submit">Send Message</button>
+      </form>
+    </div>
+
+  </div>
+</section>
+</main>
+
+<script src="main.js"></script>
 </body>
 </html>
