@@ -1416,12 +1416,6 @@ main > section:not(.hero):first-child {
     border-radius: var(--radius-sm);
     z-index: 9999;
   }
-
-  .form-field {
-    color: black;
-    background-color: #0f4b87;
-
-  }
   
   .theme-btn:hover {
     transform: none;
