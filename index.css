@@ -1832,22 +1832,6 @@ h1::after { background: linear-gradient(90deg, #fff, rgba(255,255,255,0)); }
   background: linear-gradient(90deg, transparent, #fff, transparent);
 }
 
-.nav_link a { position: relative; }
-.nav_link a::after {
-  content: '';
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 2px;
-  border-radius: 2px;
-  background: var(--accent-bright);
-  transform: scaleX(0);
-  transition: transform 0.3s var(--ease);
-}
-.nav_link a:hover::after,
-.nav_link a:focus-visible::after { transform: scaleX(1); }
-
 /* ---------- Hero and about ---------- */
 .btn { box-shadow: 0 10px 24px -10px rgba(7,19,90,0.6), inset 0 1px 0 rgba(255,255,255,0.2); }
 .hero-image img,
