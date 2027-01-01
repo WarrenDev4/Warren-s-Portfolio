@@ -1928,14 +1928,6 @@ h1::after { background: linear-gradient(90deg, #fff, rgba(255,255,255,0)); }
   background: linear-gradient(transparent, rgba(255,255,255,0.45) 10%, rgba(255,255,255,0.45) 90%, transparent);
 }
 
-/* Logos sit on a white tile (remove "background" if a logo is white) */
-.logo-image {
-  background: #fff;
-  padding: 5px;
-  border-radius: 14px;
-  box-shadow: 0 6px 14px -8px rgba(10,20,60,0.6);
-}
-
 /* Card text */
 .experience-text,
 .education-text,
